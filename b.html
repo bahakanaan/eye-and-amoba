@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Eye and Amoeba 🩺</title>
+<link rel="stylesheet" href="b.css">
+</head>
+<body class="login">
+
+<!-- Splash Screen -->
+<div class="splash" id="splash">
+  <h1>👁️ Eye and Amoeba</h1>
+  <p>مرحبًا بك في موقع تقييم الفيديوهات الطبية والإبداعية!</p>
+</div>
+
+<!-- Login Box -->
+<div class="login-box" id="loginBox">
+  <h2>تسجيل الدخول</h2>
+  <input type="email" id="email" placeholder="البريد الإلكتروني">
+  <input type="password" id="password" placeholder="كلمة السر">
+  <button onclick="login()">دخول</button>
+  <p id="error"></p>
+</div>
+
+<!-- Features Panel -->
+<div class="features" style="display:none" id="featuresPanel">
+  <h3>ميزات الحساب</h3>
+  <ul>
+    <li>تقييم الفيديوهات الإبداعية والطبية</li>
+    <li>Dark/Light Mode متحرك</li>
+    <li>إعادة الفيديو أو الانتقال للفيديو التالي</li>
+    <li>اختيار سرعة تشغيل الفيديو</li>
+    <li>التفاعل مع الريلز والفيديوهات المصغرة</li>
+    <li>تصميم فخم متجاوب لجميع الأجهزة</li>
+    <li>خلفية متحركة ثلاثية الأبعاد مع تأثيرات لونية متدرجة</li>
+    <li>تأثيرات Hover رائعة على الأزرار والكروت</li>
+    <li>نظام تقييم فريد بالعناصر المضحكة والفنية</li>
+    <li>إشعارات صوتية خفيفة عند الضغط على الأزرار</li>
+  </ul>
+</div>
+
+<!-- Footer -->
+<footer id="footer" style="display:none">
+  <p>© 2025 Eye and Amoeba - جامعة عربيّة أمريكية - تخصص طب عام</p>
+</footer>
+
+<script src="b.js"></script>
+<script>
+  // Splash Animation
+  setTimeout(() => {
+    document.getElementById("splash").style.display = "none";
+    document.getElementById("loginBox").style.display = "block";
+  }, 2500);
+
+  // Login Function
+  function login() {
+    const email = document.getElementById('email').value;
+    const pass = document.getElementById('password').value;
+    if(email && pass){
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("featuresPanel").style.display = "block";
+      document.getElementById("footer").style.display = "block";
+      setTimeout(()=>{ window.location.href = 'menu.html'; }, 2500);
+    } else {
+      document.getElementById('error').innerText = 'الرجاء إدخال البريد الإلكتروني وكلمة السر';
+    }
+  }
+
+  // Dark/Light Mode Toggle
+  function toggleDark(){
+    document.body.classList.toggle('dark');
+  }
+</script>
+
+</body>
+</html>
+<!-- Video Interaction Section -->
+<div class="video-section" style="display:none" id="videoSection">
+  <h2>🎥 فيديوهات طبية وإبداعية</h2>
+
+  <!-- Video Container -->
+  <div class="video-container">
+    <video id="vid" controls>
+      <source src="video1.mp4" type="video/mp4">
+      المتصفح الخاص بك لا يدعم عرض الفيديو
+    </video>
+  </div>
+
+  <!-- Controls & Rating Buttons -->
+  <div class="controls">
+    <button onclick="rate('🔥فن',1)">🔥 ولهم شو الفننن هااااادددد</button>
+    <button onclick="rate('❤️‍🔥 نار',2)">❤️‍🔥 نننااااررررر</button>
+    <button onclick="rate('🦅 ممتاز',3)">🦅 ممتاز جدااا</button>
+    <button onclick="rate('⭐ رائع',4)">⭐ رائع</button>
+    <button onclick="replayVideo()">⏪ إعادة</button>
+    <button onclick="nextVideo('video2.html')">⏭ التالي</button>
+    <select onchange="changeSpeed(this.value)">
+      <option value="0.5">0.5x</option>
+      <option value="1" selected>1x</option>
+      <option value="1.5">1.5x</option>
+      <option value="2">2x</option>
+    </select>
+  </div>
+
+  <!-- Badge Display -->
+  <div id="badge" class="badge"></div>
+
+  <!-- Views -->
+  <div class="views">
+    عدد المشاهدات: <span id="views">0</span>
+  </div>
+</div>
+
+<script>
+  // Video functions
+  function rate(label,id){
+    const badge = document.getElementById('badge');
+    badge.innerText = `لقد اخترت: ${label}`;
+    badge.style.color = '#ff5722';
+    badge.style.fontSize = '22px';
+    badge.style.animation = 'bounce 1s ease';
+    incrementViews();
+  }
+
+  function replayVideo(){
+    const vid = document.getElementById('vid');
+    vid.currentTime = 0;
+    vid.play();
+  }
+
+  function nextVideo(url){
+    window.location.href = url;
+  }
+
+  function changeSpeed(val){
+    const vid = document.getElementById('vid');
+    vid.playbackRate = parseFloat(val);
+  }
+
+  function incrementViews(){
+    const views = document.getElementById('views');
+    views.innerText = parseInt(views.innerText)+1;
+  }
+</script>
+
+<style>
+  .video-section{
+    max-width: 900px;
+    margin: 30px auto;
+    text-align:center;
+    background: linear-gradient(120deg, #ffffffdd, #e0f7fa);
+    padding:20px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    animation:fadeIn 1.2s ease;
+  }
+
+  .controls button, .controls select{
+    padding: 12px 18px;
+    border-radius: 12px;
+    border:none;
+    background:#0f4c75;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    margin:5px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    transition:0.3s;
+  }
+
+  .controls button:hover, .controls select:hover{
+    background:#0288d1;
+    transform: scale(1.05);
+  }
+
+  .views{
+    margin-top:15px;
+    font-size:18px;
+    color:#0f4c75;
+  }
+
+  @keyframes bounce{
+    0%,20%,50%,80%,100%{transform:translateY(0);}
+    40%{transform:translateY(-10px);}
+    60%{transform:translateY(-5px);}
+  }
+
+  @keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+  }
+</style>
+<!-- Animated Background & Advanced Features -->
+<div class="advanced-section" style="display:none" id="advancedSection">
+  <h2>🌌 تجربة تفاعلية متقدمة</h2>
+
+  <!-- Animated Gradient Background -->
+  <div class="animated-background"></div>
+
+  <!-- Feature Cards -->
+  <div class="feature-cards">
+    <div class="card">
+      <h3>🎯 دقة المحتوى</h3>
+      <p>كل الفيديوهات مُراجعة علميًا وإبداعيًا لضمان أعلى جودة.</p>
+    </div>
+    <div class="card">
+      <h3>🛡️ أمان الحساب</h3>
+      <p>تسجيل دخول آمن بدون تخزين بيانات حساسة على الخادم.</p>
+    </div>
+    <div class="card">
+      <h3>⚡ سرعة التحميل</h3>
+      <p>تقنيات حديثة لتحميل الفيديوهات بسرعة عالية بدون تأخير.</p>
+    </div>
+    <div class="card">
+      <h3>🎨 واجهة جذابة</h3>
+      <p>تصميم متجاوب وفخم مع تأثيرات حركة للأزرار والكروت.</p>
+    </div>
+  </div>
+</div>
+
+<style>
+.advanced-section{
+  position: relative;
+  max-width: 1000px;
+  margin:50px auto;
+  padding:40px;
+  border-radius:30px;
+  overflow:hidden;
+  box-shadow:0 20px 50px rgba(0,0,0,0.4);
+  color:white;
+  text-align:center;
+}
+
+.animated-background{
+  position:absolute;
+  top:0; left:0; right:0; bottom:0;
+  background: linear-gradient(45deg, #1e3c72, #2a5298, #1abc9c, #16a085);
+  background-size:400% 400%;
+  animation: gradientMove 15s ease infinite;
+  z-index:-1;
+  filter:blur(50px) brightness(0.9);
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.feature-cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  margin-top:30px;
+}
+
+.card{
+  background: rgba(0,0,0,0.6);
+  padding:20px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  transition:0.5s transform, 0.5s box-shadow;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 15px 40px rgba(0,0,0,0.7);
+}
+</style>
+
+<script>
+  // Display advanced section after login
+  document.addEventListener('DOMContentLoaded',()=>{
+    const advanced = document.getElementById('advancedSection');
+    setTimeout(()=>{advanced.style.display='block';},3000);
+  });
+
+  // Dark/Light mode enhancements
+  function toggleDarkMode(){
+    document.body.classList.toggle('dark');
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(c=>{
+      if(document.body.classList.contains('dark')){
+        c.style.background='rgba(255,255,255,0.1)';
+      }else{
+        c.style.background='rgba(0,0,0,0.6)';
+      }
+    });
+  }
+</script>
+<!-- Navigation Menu Section -->
+<div class="menu-section" style="display:none" id="menuSection">
+  <h2>📋 القائمة الرئيسية</h2>
+
+  <nav class="main-menu">
+    <a href="video1.html" class="menu-link">🎥 فيديو 1</a>
+    <a href="video2.html" class="menu-link">🎥 فيديو 2</a>
+    <a href="video3.html" class="menu-link">🎥 فيديو 3</a>
+    <a href="reels.html" class="menu-link">📱 الريلز</a>
+    <button onclick="logoutUser()" class="menu-link logout">🔒 تسجيل خروج</button>
+  </nav>
+</div>
+
+<style>
+.menu-section{
+  max-width:900px;
+  margin:40px auto;
+  padding:30px;
+  text-align:center;
+  border-radius:25px;
+  background: linear-gradient(135deg, #0f4c75, #3282b8);
+  box-shadow:0 15px 50px rgba(0,0,0,0.5);
+  color:white;
+}
+
+.main-menu{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+  margin-top:20px;
+}
+
+.menu-link{
+  display:inline-block;
+  padding:15px 25px;
+  border-radius:15px;
+  background: rgba(255,255,255,0.2);
+  color:white;
+  text-decoration:none;
+  font-size:18px;
+  font-weight:bold;
+  box-shadow:0 5px 20px rgba(0,0,0,0.3);
+  transition:0.4s all;
+}
+
+.menu-link:hover{
+  background: rgba(255,255,255,0.5);
+  transform:scale(1.1);
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+.logout{
+  background:#ff5722;
+  color:white;
+}
+
+.logout:hover{
+  background:#e64a19;
+  transform:scale(1.05);
+}
+</style>
+
+<script>
+  // Show menu after a small delay
+  document.addEventListener('DOMContentLoaded',()=>{
+    const menu = document.getElementById('menuSection');
+    setTimeout(()=>{menu.style.display='block';},3500);
+  });
+
+  function logoutUser(){
+    alert('تم تسجيل الخروج بنجاح!');
+    // إعادة توجيه أو إخفاء العناصر
+    window.location.href='b.html';
+  }
+</script>
+<!-- Reels Section -->
+<div class="reels-section" style="display:none" id="reelsSection">
+  <h2>📱 الريلز المميزة</h2>
+
+  <!-- Carousel Container -->
+  <div class="reels-carousel">
+    <iframe src="https://www.instagram.com/reel/XXXXXXXX1/embed" frameborder="0" allowfullscreen class="reel-frame"></iframe>
+    <iframe src="https://www.instagram.com/reel/XXXXXXXX2/embed" frameborder="0" allowfullscreen class="reel-frame"></iframe>
+    <iframe src="https://www.instagram.com/reel/XXXXXXXX3/embed" frameborder="0" allowfullscreen class="reel-frame"></iframe>
+  </div>
+
+  <!-- Rating Buttons -->
+  <div class="reels-rating">
+    <button onclick="rateReel('ولكم شو الفننن هااااادددد🔥🔥')">ولكم شو الفننن هااااادددد🔥🔥</button>
+    <button onclick="rateReel('نننااااررررر🔥❤️‍🔥❤️‍🔥❤️‍🔥')">نننااااررررر🔥❤️‍🔥❤️‍🔥❤️‍🔥</button>
+    <button onclick="rateReel('ممتاز جدااا🦅🦅🦅🦅')">ممتاز جدااا🦅🦅🦅🦅</button>
+    <button onclick="rateReel('رائع')">رائع</button>
+  </div>
+</div>
+
+<style>
+.reels-section{
+  max-width:900px;
+  margin:50px auto;
+  padding:30px;
+  border-radius:25px;
+  background: linear-gradient(135deg,#1abc9c,#16a085);
+  color:white;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  text-align:center;
+}
+
+.reels-carousel{
+  display:flex;
+  overflow-x:auto;
+  scroll-behavior:smooth;
+  gap:20px;
+  padding:20px 0;
+}
+
+.reel-frame{
+  flex:0 0 300px;
+  height:500px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  transition:transform 0.4s;
+}
+
+.reel-frame:hover{
+  transform:scale(1.05);
+}
+
+.reels-rating{
+  margin-top:30px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+}
+
+.reels-rating button{
+  padding:15px 25px;
+  font-size:18px;
+  font-weight:bold;
+  border-radius:20px;
+  border:none;
+  background: rgba(255,255,255,0.2);
+  color:white;
+  box-shadow:0 5px 25px rgba(0,0,0,0.5);
+  transition:0.4s all;
+  cursor:pointer;
+}
+
+.reels-rating button:hover{
+  background: rgba(255,255,255,0.5);
+  transform:scale(1.1);
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const reels = document.getElementById('reelsSection');
+  setTimeout(()=>{reels.style.display='block';},4000);
+});
+
+function rateReel(value){
+  const badge = document.createElement('div');
+  badge.className='badge';
+  badge.textContent=`تم التقييم: ${value}`;
+  document.getElementById('reelsSection').appendChild(badge);
+
+  setTimeout(()=>{
+    badge.remove();
+  },3000);
+}
+</script>
+<!-- Videos Section -->
+<div class="videos-section" style="display:none" id="videosSection">
+  <h2>🎥 الفيديوهات المميزة</h2>
+
+  <!-- Video 1 -->
+  <div class="video-card">
+    <video id="vid1" controls>
+      <source src="video1.mp4" type="video/mp4">
+    </video>
+    <div class="video-controls">
+      <button onclick="rateVideo(1,'ولكم شو الفننن هااااادددد🔥🔥')">🔥 فن</button>
+      <button onclick="rateVideo(1,'نننااااررررر🔥❤️‍🔥❤️‍🔥❤️‍🔥')">❤️‍🔥 نار</button>
+      <button onclick="rateVideo(1,'ممتاز جدااا🦅🦅🦅🦅')">🦅 ممتاز</button>
+      <button onclick="rateVideo(1,'رائع')">⭐ رائع</button>
+      <button onclick="replayVideo(1)">⏪ إعادة</button>
+      <button onclick="nextVideo(2)">⏭ التالي</button>
+      <select onchange="changeSpeed(1,this.value)">
+        <option value="0.5">0.5x</option>
+        <option value="1" selected>1x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Video 2 -->
+  <div class="video-card">
+    <video id="vid2" controls>
+      <source src="video2.mp4" type="video/mp4">
+    </video>
+    <div class="video-controls">
+      <button onclick="rateVideo(2,'ولكم شو الفننن هااااادددد🔥🔥')">🔥 فن</button>
+      <button onclick="rateVideo(2,'نننااااررررر🔥❤️‍🔥❤️‍🔥❤️‍🔥')">❤️‍🔥 نار</button>
+      <button onclick="rateVideo(2,'ممتاز جدااا🦅🦅🦅🦅')">🦅 ممتاز</button>
+      <button onclick="rateVideo(2,'رائع')">⭐ رائع</button>
+      <button onclick="replayVideo(2)">⏪ إعادة</button>
+      <button onclick="nextVideo(3)">⏭ التالي</button>
+      <select onchange="changeSpeed(2,this.value)">
+        <option value="0.5">0.5x</option>
+        <option value="1" selected>1x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Video 3 -->
+  <div class="video-card">
+    <video id="vid3" controls>
+      <source src="video3.mp4" type="video/mp4">
+    </video>
+    <div class="video-controls">
+      <button onclick="rateVideo(3,'ولكم شو الفننن هااااادددد🔥🔥')">🔥 فن</button>
+      <button onclick="rateVideo(3,'نننااااررررر🔥❤️‍🔥❤️‍🔥❤️‍🔥')">❤️‍🔥 نار</button>
+      <button onclick="rateVideo(3,'ممتاز جدااا🦅🦅🦅🦅')">🦅 ممتاز</button>
+      <button onclick="rateVideo(3,'رائع')">⭐ رائع</button>
+      <button onclick="replayVideo(3)">⏪ إعادة</button>
+      <button onclick="nextVideo(null)">⏭ التالي</button>
+      <select onchange="changeSpeed(3,this.value)">
+        <option value="0.5">0.5x</option>
+        <option value="1" selected>1x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<style>
+.videos-section{
+  max-width:1000px;
+  margin:60px auto;
+  padding:40px;
+  background: linear-gradient(135deg,#f6d365,#fda085);
+  border-radius:30px;
+  color:#333;
+  box-shadow:0 25px 80px rgba(0,0,0,0.5);
+}
+
+.video-card{
+  margin-bottom:50px;
+  text-align:center;
+  border-radius:25px;
+  background:rgba(255,255,255,0.2);
+  padding:20px;
+  box-shadow:0 10px 50px rgba(0,0,0,0.3);
+}
+
+.video-card video{
+  width:100%;
+  height:500px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  transition:transform 0.4s;
+}
+
+.video-card video:hover{
+  transform:scale(1.03);
+}
+
+.video-controls{
+  margin-top:20px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+}
+
+.video-controls button, .video-controls select{
+  padding:12px 20px;
+  border-radius:15px;
+  border:none;
+  background: rgba(255,255,255,0.3);
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s all;
+}
+
+.video-controls button:hover, .video-controls select:hover{
+  background: rgba(255,255,255,0.6);
+  transform:scale(1.1);
+}
+
+.badge{
+  margin-top:15px;
+  font-size:18px;
+  color:#ff5722;
+  animation:bounce 1s ease;
+}
+
+@keyframes bounce{
+  0%,20%,50%,80%,100%{transform:translateY(0);}
+  40%{transform:translateY(-10px);}
+  60%{transform:translateY(-5px);}
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const videos = document.getElementById('videosSection');
+  setTimeout(()=>{videos.style.display='block';},4500);
+});
+
+function rateVideo(id,value){
+  const badge = document.createElement('div');
+  badge.className='badge';
+  badge.textContent=`فيديو ${id}: ${value}`;
+  document.getElementById('videosSection').appendChild(badge);
+
+  setTimeout(()=>{badge.remove();},3000);
+}
+
+function replayVideo(id){
+  const vid=document.getElementById('vid'+id);
+  if(vid){vid.currentTime=0; vid.play();}
+}
+
+function nextVideo(next){
+  if(next){window.location.href=next;}
+}
+
+function changeSpeed(id,speed){
+  const vid=document.getElementById('vid'+id);
+  if(vid) vid.playbackRate=parseFloat(speed);
+}
+</script>
+<!-- Reels & Extra Features -->
+<div class="reels-section" style="display:none" id="reelsSection">
+  <h2>📱 الريلز التفاعلية</h2>
+
+  <div class="reels-carousel">
+    <iframe src="https://www.instagram.com/reel/XXXXXXXX1/embed" frameborder="0" allowfullscreen></iframe>
+    <iframe src="https://www.instagram.com/reel/XXXXXXXX2/embed" frameborder="0" allowfullscreen></iframe>
+    <iframe src="https://www.instagram.com/reel/XXXXXXXX3/embed" frameborder="0" allowfullscreen></iframe>
+  </div>
+
+  <div class="rate-buttons">
+    <button onclick="rateReel(1,'ولكم شو الفننن هااااادددد🔥🔥')">ولكم شو الفننن هااااادددد🔥🔥</button>
+    <button onclick="rateReel(1,'نننااااررررر🔥❤️‍🔥❤️‍🔥❤️‍🔥')">نننااااررررر🔥❤️‍🔥❤️‍🔥❤️‍🔥</button>
+    <button onclick="rateReel(1,'ممتاز جدااا🦅🦅🦅🦅')">ممتاز جدااا🦅🦅🦅🦅</button>
+    <button onclick="rateReel(1,'رائع')">رائع</button>
+  </div>
+</div>
+
+<style>
+.reels-section{
+  max-width:1000px;
+  margin:60px auto;
+  padding:50px;
+  background: linear-gradient(135deg,#43cea2,#185a9d);
+  border-radius:35px;
+  color:white;
+  box-shadow:0 25px 90px rgba(0,0,0,0.7);
+  animation: fadeInReels 1.5s ease;
+}
+
+@keyframes fadeInReels{
+  0%{opacity:0;transform:translateY(30px);}
+  100%{opacity:1;transform:translateY(0);}
+}
+
+.reels-carousel{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+  margin-bottom:40px;
+}
+
+.reels-carousel iframe{
+  width:300px;
+  height:550px;
+  border-radius:25px;
+  box-shadow:0 15px 50px rgba(0,0,0,0.6);
+  transition:transform 0.4s;
+}
+
+.reels-carousel iframe:hover{
+  transform:scale(1.05);
+}
+
+.rate-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+}
+
+.rate-buttons button{
+  padding:15px 25px;
+  border-radius:20px;
+  font-size:18px;
+  background:rgba(255,255,255,0.2);
+  color:white;
+  border:none;
+  cursor:pointer;
+  transition:0.3s all;
+  font-weight:bold;
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+.rate-buttons button:hover{
+  background:rgba(255,255,255,0.5);
+  transform:scale(1.1);
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const reels = document.getElementById('reelsSection');
+  setTimeout(()=>{reels.style.display='block';},5000);
+});
+
+function rateReel(id,value){
+  const badge = document.createElement('div');
+  badge.className='badge';
+  badge.textContent=`ريل ${id}: ${value}`;
+  document.getElementById('reelsSection').appendChild(badge);
+  setTimeout(()=>{badge.remove();},3500);
+}
+</script>
+
+<!-- Extra Features -->
+<div class="extra-features">
+  <h2>⚡ ميزات إضافية</h2>
+  <ul>
+    <li>💡 تفاعلية كاملة للفيديوهات والريلز</li>
+    <li>🎨 Dark/Light Mode متطور</li>
+    <li>✨ أزرار تقييم فاخرة ومتنوعة</li>
+    <li>🎬 إعادة تشغيل الفيديوهات وسرعة تشغيل قابلة للتعديل</li>
+    <li>🚀 تأثيرات حركة سلسة على كل العناصر</li>
+    <li>🖥️ تصميم متجاوب لكل الأجهزة</li>
+    <li>📊 نظام عد المشاهدات والإحصائيات (وهمي بدون قاعدة بيانات)</li>
+    <li>🌐 دعم كامل للغة العربية RTL</li>
+    <li>🎵 خلفية متدرجة مع تأثيرات ضوئية تفاعلية</li>
+  </ul>
+</div>
+
+<style>
+.extra-features{
+  max-width:900px;
+  margin:80px auto;
+  padding:40px;
+  background:linear-gradient(120deg,#ff512f,#dd2476);
+  color:white;
+  border-radius:35px;
+  box-shadow:0 25px 100px rgba(0,0,0,0.7);
+}
+
+.extra-features ul{
+  list-style:none;
+  padding:0;
+}
+
+.extra-features li{
+  margin:15px 0;
+  font-size:20px;
+  position:relative;
+  padding-left:35px;
+  font-weight:bold;
+}
+
+.extra-features li::before{
+  content:'✔';
+  position:absolute;
+  left:0;
+  color:#ffeb3b;
+  font-size:22px;
+}
+</style>
+
+<!-- Footer -->
+<footer style="margin-top:100px;padding:30px;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);color:white;border-radius:20px;text-align:center;box-shadow:0 15px 60px rgba(0,0,0,0.7);">
+  Eye and Amoeba 🩺 | جميع الحقوق محفوظة © 2025
+</footer>

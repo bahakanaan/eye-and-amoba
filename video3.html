@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eye and Amoeba - فيديو 3</title>
+<link rel="stylesheet" href="b.css">
+</head>
+<body class="video-body" onload="checkLogin(); showLoading();">
+
+<header>
+  <h2>🎥 فيديو 3</h2>
+  <button class="dark-btn" onclick="toggleDark()">🌙 / ☀️</button>
+</header>
+
+<div class="content">
+
+  <div id="loader" class="loader">تحميل الفيديو...</div>
+
+  <video id="vid" controls style="display:none">
+    <source src="video3.mp4" type="video/mp4">
+  </video>
+
+  <div class="controls">
+    <button onclick="rate('ولكم شو الفننن هااااادددد🔥🔥')">🔥 فن</button>
+    <button onclick="rate('نننااااررررر🔥❤️‍🔥❤️‍🔥❤️‍🔥')">❤️‍🔥 نار</button>
+    <button onclick="rate('ممتاز جدااا🦅🦅🦅🦅')">🦅 ممتاز</button>
+    <button onclick="rate('رائع')">⭐ رائع</button>
+    <button onclick="replayVideo()">⏪ إعادة</button>
+    <button onclick="nextVideo('reels.html')">⏭ التالي</button>
+    <select onchange="changeSpeed(this.value)">
+      <option value="0.5">0.5x</option>
+      <option value="1" selected>1x</option>
+      <option value="1.5">1.5x</option>
+      <option value="2">2x</option>
+    </select>
+  </div>
+
+  <div id="badge" class="badge">تقييمك يظهر هنا!</div>
+
+  <div class="video-info">
+    <p>عدد المشاهدات: <span id="views">0</span></p>
+    <p>مدة الفيديو: 8 دقائق</p>
+  </div>
+
+  <div class="video-comments">
+    <h3>💬 تعليقات المستخدمين</h3>
+    <div class="comment">كندا: هذا الفيديو رهيب 🔥🔥</div>
+    <div class="comment">أحمد: معلومات قيمة جدًا 🦅🦅</div>
+    <div class="comment">سما: طريقة عرض ممتازة ❤️‍🔥</div>
+  </div>
+
+</div>
+<script src="b.js"></script>
+<script>
+  // تفعيل Dark/Light Mode
+  function toggleDark() {
+    document.body.classList.toggle('dark');
+    if(localStorage.getItem('darkMode') === 'true'){
+      localStorage.setItem('darkMode', 'false');
+    } else {
+      localStorage.setItem('darkMode', 'true');
+    }
+  }
+
+  window.onload = function() {
+    if(localStorage.getItem('darkMode') === 'true'){
+      document.body.classList.add('dark');
+    }
+  }
+
+  // تحقق تسجيل الدخول
+  function checkLogin() {
+    const loggedIn = localStorage.getItem('loggedIn');
+    if(!loggedIn){
+      window.location.href = "b.html";
+    }
+  }
+
+  // Loader أنيق للفيديو
+  function showLoading(){
+    const loader = document.getElementById('loader');
+    const video = document.getElementById('vid');
+    setTimeout(() => {
+      loader.style.display = 'none';
+      video.style.display = 'block';
+    }, 1500);
+  }
+
+  // تغيير سرعة الفيديو
+  function changeSpeed(speed){
+    const vid = document.getElementById('vid');
+    vid.playbackRate = speed;
+  }
+
+  // إعادة الفيديو
+  function replayVideo(){
+    const vid = document.getElementById('vid');
+    vid.currentTime = 0;
+    vid.play();
+  }
+
+  // الانتقال للفيديو التالي
+  function nextVideo(page){
+    window.location.href = page;
+  }
+
+  // تقييم الفيديو
+  function rate(text){
+    const badge = document.getElementById('badge');
+    badge.innerText = text;
+    badge.style.animation = 'bounce 1s ease';
+  }
+
+</script>
+</body>
+</html>

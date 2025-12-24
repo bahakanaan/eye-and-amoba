@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eye and Amoeba - الريلز</title>
+<link rel="stylesheet" href="b.css">
+</head>
+<body class="reels-body" onload="checkLogin()">
+
+<header>
+  <h2>📱 الريلز - Eye and Amoeba</h2>
+  <button class="dark-btn" onclick="toggleDark()">🌙 / ☀️</button>
+</header>
+
+<div class="content">
+
+  <div class="reels-carousel">
+    <iframe src="https://www.instagram.com/reel/XXXXXXXX1/embed" frameborder="0" allowfullscreen></iframe>
+    <iframe src="https://www.instagram.com/reel/XXXXXXXX2/embed" frameborder="0" allowfullscreen></iframe>
+    <iframe src="https://www.instagram.com/reel/XXXXXXXX3/embed" frameborder="0" allowfullscreen></iframe>
+  </div>
+
+  <div class="rate">
+    <button onclick="rate('ولكم شو الفننن هااااادددد🔥🔥')">ولكم شو الفننن هااااادددد🔥🔥</button>
+    <button onclick="rate('نننااااررررر🔥❤️‍🔥❤️‍🔥❤️‍🔥')">نننااااررررر🔥❤️‍🔥❤️‍🔥❤️‍🔥</button>
+    <button onclick="rate('ممتاز جدااا🦅🦅🦅🦅')">ممتاز جدااا🦅🦅🦅🦅</button>
+    <button onclick="rate('رائع')">رائع</button>
+  </div>
+  <div id="badge" class="badge">تقييمك يظهر هنا!</div>
+
+  <div class="reels-info">
+    <p>عدد المشاهدات: <span id="views">0</span></p>
+    <p>عدد الريلز: 3</p>
+    <p>مدة كل ريل: حوالي 30 ثانية</p>
+  </div>
+
+  <div class="reels-comments">
+    <h3>💬 تعليقات المستخدمين</h3>
+    <div class="comment">علي: الريلز رهيبة جدًا 🔥🔥</div>
+    <div class="comment">نور: محتوى مفيد وشيق 🦅🦅</div>
+    <div class="comment">محمد: التصميم ممتاز ❤️‍🔥</div>
+  </div>
+
+  <div class="reels-controls">
+    <button onclick="nextVideo('video1.html')">⏮ فيديو 1</button>
+    <button onclick="nextVideo('video2.html')">⏭ فيديو 2</button>
+    <button onclick="nextVideo('video3.html')">⏭ فيديو 3</button>
+  </div>
+  </div>
+
+<script src="b.js"></script>
+<script>
+  // تفعيل Dark/Light Mode
+  function toggleDark() {
+    document.body.classList.toggle('dark');
+    if(localStorage.getItem('darkMode') === 'true'){
+      localStorage.setItem('darkMode', 'false');
+    } else {
+      localStorage.setItem('darkMode', 'true');
+    }
+  }
+
+  window.onload = function() {
+    if(localStorage.getItem('darkMode') === 'true'){
+      document.body.classList.add('dark');
+    }
+  }
+
+  // تحقق تسجيل الدخول
+  function checkLogin() {
+    const loggedIn = localStorage.getItem('loggedIn');
+    if(!loggedIn){
+      window.location.href = "b.html";
+    }
+  }
+
+  // الانتقال بين الفيديوهات
+  function nextVideo(page){
+    window.location.href = page;
+  }
+
+  // تقييم الريلز
+  function rate(text){
+    const badge = document.getElementById('badge');
+    badge.innerText = text;
+    badge.style.animation = 'bounce 1s ease';
+  }
+
+</script>
+</body>
+</html>

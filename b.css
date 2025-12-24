@@ -1,0 +1,1254 @@
+/* ================== Base & Fonts ================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #e0f7fa, #ffffff);
+  color: #1b2a3a;
+  direction: rtl;
+  transition: all 0.5s ease-in-out;
+  overflow-x: hidden;
+}
+
+/* ================== Dark Mode ================== */
+body.dark {
+  background: linear-gradient(120deg, #0d0d1a, #1a1a2e);
+  color: #eee;
+}
+
+/* ================== Animated Background ================== */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 30%, #00bcd4, #1b2a3a, #0f4c75, #0288d1);
+  z-index: -1;
+  animation: bgAnimation 40s linear infinite;
+  filter: blur(100px);
+  transform: rotate(0deg);
+}
+
+@keyframes bgAnimation {
+  0% { transform: rotate(0deg) translate(0,0); }
+  50% { transform: rotate(180deg) translate(-25%, -25%); }
+  100% { transform: rotate(360deg) translate(0,0); }
+}
+
+/* ================== Header ================== */
+header {
+  background: rgba(15, 76, 117, 0.85);
+  color: white;
+  text-align: center;
+  padding: 25px 20px;
+  position: relative;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  border-bottom-left-radius: 25px;
+  border-bottom-right-radius: 25px;
+  backdrop-filter: blur(8px);
+  z-index: 10;
+}
+
+header h1, header h2 {
+  font-size: 2.2em;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* ================== Dark Mode Toggle ================== */
+.dark-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(255,255,255,0.85);
+  color: #0f4c75;
+  border: none;
+  border-radius: 15px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1em;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+.dark-btn:hover {
+  background: #0288d1;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* ================== Login Box ================== */
+.login-box {
+  max-width: 450px;
+  margin: 80px auto;
+  background: rgba(255,255,255,0.95);
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  display: none;
+  transition: all 0.5s ease;
+}
+
+.login-box input {
+  width: 90%;
+  padding: 14px;
+  margin: 15px 0;
+  border-radius: 12px;
+  border: 1px solid #0f4c75;
+  font-size: 1em;
+}
+
+.login-box button {
+  width: 95%;
+  padding: 15px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 15px;
+  background: #0f4c75;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1em;
+  cursor: pointer;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+.login-box button:hover {
+  background: #0288d1;
+  transform: scale(1.03);
+}
+
+#error {
+  color: red;
+  margin-top: 12px;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+/* ================== Menu Cards ================== */
+.menu-card {
+  display: block;
+  background: rgba(255,255,255,0.9);
+  margin: 20px 0;
+  padding: 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  color: #0f4c75;
+  font-size: 1.3em;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+  transition: all 0.4s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  background: #0f4c75;
+  color: white;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.35);
+}
+
+/* ================== Content & Video ================== */
+.content {
+  max-width: 1000px;
+  margin: 50px auto;
+  text-align: center;
+  padding: 0 20px;
+}
+
+video, iframe {
+  width: 100%;
+  height: 500px;
+  border-radius: 25px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+video:hover, iframe:hover {
+  transform: scale(1.02);
+  box-shadow: 0 15px 60px rgba(0,0,0,0.4);
+}
+
+/* ================== Controls & Buttons ================== */
+.controls {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.controls button, .controls select {
+  padding: 12px 20px;
+  border-radius: 15px;
+  border: none;
+  background: #0f4c75;
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1em;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+  transition: all 0.3s ease;
+}
+
+.controls button:hover, .controls select:hover {
+  background: #0288d1;
+  transform: scale(1.05);
+}
+
+/* ================== Rating Badge ================== */
+.badge {
+  margin-top: 20px;
+  font-size: 1.2em;
+  color: #ff5722;
+  font-weight: 700;
+  animation: bounce 1s ease infinite;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-12px); }
+  60% { transform: translateY(-6px); }
+}
+
+/* ================== Loader ================== */
+.loader {
+  text-align: center;
+  font-size: 1.4em;
+  padding: 60px 20px;
+  color: #0f4c75;
+  font-weight: 600;
+}
+
+/* ================== Footer ================== */
+footer {
+  text-align: center;
+  padding: 30px;
+  background: rgba(255,255,255,0.9);
+  border-top-left-radius: 25px;
+  border-top-right-radius: 25px;
+  margin-top: 60px;
+  box-shadow: 0 -10px 40px rgba(0,0,0,0.15);
+  font-size: 1em;
+  letter-spacing: 0.5px;
+}
+
+footer img.qr {
+  display: none; /* تم إزالة QR */
+}
+
+/* ================== Dark Mode Adjustments ================== */
+body.dark .login-box,
+body.dark .menu-card,
+body.dark footer,
+body.dark .controls button,
+body.dark .controls select {
+  background: rgba(44,44,58,0.9);
+  color: #eee;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+}
+
+body.dark .menu-card:hover,
+body.dark .controls button:hover,
+body.dark .controls select:hover {
+  background: #0288d1;
+  color: white;
+}
+
+/* ================== Extra Fancy Features ================== */
+/* Hover gradient animation for buttons */
+.controls button:hover {
+  background: linear-gradient(45deg, #0288d1, #00bcd4);
+}
+
+/* Shadow pulse animation */
+@keyframes shadowPulse {
+  0% { box-shadow: 0 5px 25px rgba(0,0,0,0.25); }
+  50% { box-shadow: 0 10px 40px rgba(0,0,0,0.35); }
+  100% { box-shadow: 0 5px 25px rgba(0,0,0,0.25); }
+}
+
+.controls button {
+  animation: shadowPulse 4s infinite ease-in-out;
+}
+/* ================== Reels Carousel ================== */
+.reels-carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.reels-carousel iframe {
+  min-width: 300px;
+  max-width: 400px;
+  height: 550px;
+  border-radius: 25px;
+  box-shadow: 0 10px 50px rgba(0,0,0,0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.reels-carousel iframe:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 70px rgba(0,0,0,0.45);
+}
+
+/* ================== Rating Buttons ================== */
+.rate {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.rate button {
+  padding: 15px 25px;
+  border-radius: 25px;
+  border: none;
+  background: linear-gradient(45deg, #ff5722, #ff9800);
+  color: white;
+  font-size: 1.1em;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  transition: all 0.4s ease;
+  animation: pulse 2s infinite;
+}
+
+.rate button:hover {
+  transform: scale(1.1);
+  background: linear-gradient(45deg, #ff9800, #ffc107);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+}
+
+/* ================== Badge Animation ================== */
+.badge {
+  margin-top: 25px;
+  font-size: 1.3em;
+  color: #ff5722;
+  font-weight: 800;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+  animation: bounce 1s ease infinite, glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  0% { text-shadow: 0 0 5px #ff5722; }
+  50% { text-shadow: 0 0 15px #ff9800, 0 0 25px #ff5722; }
+  100% { text-shadow: 0 0 5px #ff5722; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* ================== Fancy Scrollbar ================== */
+::-webkit-scrollbar {
+  height: 12px;
+  background: rgba(0,0,0,0.05);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #0288d1, #00bcd4);
+  border-radius: 10px;
+}
+
+/* ================== Responsive Adjustments ================== */
+@media (max-width: 1024px) {
+  .reels-carousel iframe {
+    min-width: 250px;
+    height: 500px;
+  }
+}
+
+@media (max-width: 768px) {
+  .controls button, .controls select {
+    padding: 12px 18px;
+    font-size: 0.95em;
+  }
+
+  .rate button {
+    padding: 12px 20px;
+    font-size: 1em;
+  }
+}
+
+@media (max-width: 480px) {
+  .reels-carousel iframe {
+    min-width: 200px;
+    height: 400px;
+  }
+
+  .badge {
+    font-size: 1.1em;
+  }
+}
+/* ================== Animated Background ================== */
+body {
+  background: linear-gradient(-45deg, #e0f7fa, #b2ebf2, #4dd0e1, #26c6da);
+  background-size: 400% 400%;
+  animation: gradientBG 20s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ================== Video Container Animation ================== */
+.content video {
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.content video:hover {
+  transform: scale(1.03);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  border: 3px solid #00bcd4;
+  border-radius: 25px;
+}
+
+/* ================== Loader Animation ================== */
+.loader {
+  position: relative;
+  font-size: 22px;
+  color: #0288d1;
+  animation: loaderPulse 1.5s infinite;
+}
+
+@keyframes loaderPulse {
+  0% { opacity: 0.3; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0.3; transform: scale(0.95); }
+}
+
+/* ================== Fancy Buttons ================== */
+.controls button {
+  background: linear-gradient(45deg, #0288d1, #00bcd4);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+.controls button:hover {
+  background: linear-gradient(45deg, #00bcd4, #26c6da);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+}
+
+/* ================== Dropdown Speed Animation ================== */
+.controls select {
+  background: linear-gradient(45deg, #0288d1, #00bcd4);
+  color: white;
+  font-weight: 600;
+}
+
+.controls select:hover {
+  transform: scale(1.05);
+}
+
+/* ================== Badge Enhancements ================== */
+.badge {
+  font-size: 1.5em;
+  color: #ff9800;
+  text-shadow: 0 0 10px #ff5722, 0 0 20px #ff9800, 0 0 30px #ffc107;
+  animation: bounce 1s infinite, glow 2s infinite alternate;
+}
+
+/* ================== Footer ================== */
+footer {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 25px;
+  border-radius: 20px 20px 0 0;
+  text-align: center;
+  box-shadow: 0 -8px 20px rgba(0,0,0,0.15);
+}
+
+/* ================== Menu Card Animation ================== */
+.menu-card {
+  background: linear-gradient(135deg, #00bcd4, #0288d1);
+  color: white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  transition: all 0.4s ease;
+}
+
+.menu-card:hover {
+  transform: scale(1.05) rotate(1deg);
+  box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+  background: linear-gradient(135deg, #26c6da, #00acc1);
+}
+
+/* ================== Dark Mode Adjustments ================== */
+.dark {
+  background: linear-gradient(-45deg, #1a1a2e, #162447, #1f4068, #e43f5a);
+  color: #eee;
+}
+
+.dark .menu-card {
+  background: linear-gradient(135deg, #3a3a5f, #2c2c4a);
+  color: #fff;
+}
+
+.dark .controls button {
+  background: linear-gradient(45deg, #3f51b5, #2196f3);
+}
+
+.dark .controls button:hover {
+  background: linear-gradient(45deg, #2196f3, #3f51b5);
+}
+
+/* ================== Responsive Adjustments ================== */
+@media (max-width: 1024px) {
+  .content video {
+    height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .controls button, .controls select {
+    padding: 10px 16px;
+    font-size: 0.9em;
+  }
+
+  .rate button {
+    padding: 10px 20px;
+    font-size: 0.95em;
+  }
+}
+
+@media (max-width: 480px) {
+  .content video {
+    height: 300px;
+  }
+
+  .badge {
+    font-size: 1.2em;
+  }
+}
+/* ================== Video Hover Effects ================== */
+video:hover {
+  transform: scale(1.02) rotateZ(-1deg);
+  box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* ================== Button Press Animation ================== */
+.controls button:active, .rate button:active {
+  transform: scale(0.95) rotate(-2deg);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4) inset;
+}
+
+/* ================== Ripple Effect for Buttons ================== */
+.controls button, .rate button {
+  position: relative;
+  overflow: hidden;
+}
+
+.controls button::after, .rate button::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.3);
+  top: 0;
+  left: -100%;
+  transform: skewX(-20deg);
+  transition: all 0.6s ease;
+}
+
+.controls button:hover::after, .rate button:hover::after {
+  left: 100%;
+}
+
+/* ================== Floating Hearts on Rating ================== */
+@keyframes floatHearts {
+  0% { transform: translateY(0) scale(0.8); opacity: 1; }
+  50% { transform: translateY(-20px) scale(1.1); opacity: 0.8; }
+  100% { transform: translateY(-50px) scale(0.8); opacity: 0; }
+}
+
+.heart {
+  position: absolute;
+  font-size: 1.5em;
+  color: #ff1744;
+  animation: floatHearts 1.2s ease forwards;
+  pointer-events: none;
+}
+
+/* ================== Video Container Enhancements ================== */
+.content {
+  position: relative;
+  background: rgba(255,255,255,0.05);
+  border-radius: 25px;
+  padding: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+  transition: all 0.5s ease;
+}
+
+/* ================== Glow Around Video When Playing ================== */
+video:playing {
+  box-shadow: 0 0 60px rgba(0,200,255,0.8), 0 0 120px rgba(0,150,255,0.6);
+  border-radius: 25px;
+}
+
+/* ================== Advanced Badge Animations ================== */
+.badge {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 12px 25px;
+  border-radius: 50px;
+  background: linear-gradient(45deg, #ff1744, #ff5722);
+  color: white;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+  animation: badgePulse 1s ease infinite alternate, badgeShadow 2s ease infinite;
+}
+
+@keyframes badgePulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes badgeShadow {
+  0% { box-shadow: 0 5px 20px rgba(255,23,68,0.3); }
+  50% { box-shadow: 0 10px 40px rgba(255,87,34,0.5); }
+  100% { box-shadow: 0 5px 20px rgba(255,23,68,0.3); }
+}
+
+/* ================== Animated Menu Cards ================== */
+.menu-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.menu-card::before {
+  content: "";
+  position: absolute;
+  width: 300%;
+  height: 300%;
+  background: linear-gradient(45deg, #00bcd4, #0288d1, #00e5ff);
+  top: -100%;
+  left: -100%;
+  z-index: 0;
+  transition: all 0.7s ease;
+}
+
+.menu-card:hover::before {
+  top: 0;
+  left: 0;
+}
+
+.menu-card span {
+  position: relative;
+  z-index: 1;
+}
+
+/* ================== Glow on Footer ================== */
+footer {
+  background: linear-gradient(90deg, #0288d1, #00bcd4);
+  color: white;
+  text-shadow: 0 0 15px rgba(0,255,255,0.7);
+  border-radius: 25px 25px 0 0;
+  box-shadow: 0 -10px 50px rgba(0,0,0,0.25);
+}
+
+/* ================== Animated Scroll Indicator ================== */
+.scroll-indicator {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 4px solid #00e676;
+  border-top-color: transparent;
+  animation: spin 1.2s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ================== Dark Mode Button Animation ================== */
+.dark-btn {
+  background: linear-gradient(45deg, #0288d1, #00bcd4);
+  color: white;
+  box-shadow: 0 6px 25px rgba(0,188,212,0.5);
+}
+
+.dark-btn:hover {
+  transform: scale(1.1) rotate(-2deg);
+  box-shadow: 0 12px 40px rgba(0,188,212,0.7);
+}
+/* ================== Rate Buttons Fancy Styles ================== */
+.rate button {
+  font-size: 18px;
+  padding: 14px 28px;
+  margin: 10px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(45deg, #ff1744, #ff9100, #ff1744);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 10px 35px rgba(255,23,68,0.5);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.rate button:hover {
+  transform: scale(1.1) rotate(-1deg);
+  box-shadow: 0 15px 50px rgba(255,23,68,0.7);
+}
+
+.rate button::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.3);
+  top: 0;
+  left: -100%;
+  transform: skewX(-20deg);
+  transition: all 0.6s ease;
+}
+
+.rate button:hover::after {
+  left: 100%;
+}
+
+/* ================== Reels Carousel Enhancement ================== */
+.reels-carousel {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding: 20px 0;
+  scroll-behavior: smooth;
+}
+
+.reels-carousel iframe {
+  flex: 0 0 320px;
+  height: 600px;
+  border-radius: 25px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.reels-carousel iframe:hover {
+  transform: scale(1.05) rotateY(-3deg);
+  box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+}
+
+/* ================== Floating Emoji Effect on Rating ================== */
+@keyframes floatEmoji {
+  0% { transform: translateY(0) scale(0.8); opacity: 1; }
+  50% { transform: translateY(-25px) scale(1.2); opacity: 0.8; }
+  100% { transform: translateY(-70px) scale(0.8); opacity: 0; }
+}
+
+.floating-emoji {
+  position: absolute;
+  font-size: 2em;
+  animation: floatEmoji 1.5s ease forwards;
+  pointer-events: none;
+}
+
+/* ================== Loading Animation ================== */
+.loader {
+  font-size: 24px;
+  color: #00e676;
+  font-weight: bold;
+  text-shadow: 0 0 15px rgba(0,230,118,0.7);
+  animation: loaderPulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes loaderPulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.7; }
+}
+
+/* ================== Video Controls Hover Effects ================== */
+.controls button, .controls select {
+  transition: all 0.3s ease-in-out;
+}
+
+.controls button:hover, .controls select:hover {
+  transform: scale(1.15) rotate(-1deg);
+  box-shadow: 0 15px 50px rgba(0,150,255,0.6);
+}
+
+/* ================== Glow Animations for Video Container ================== */
+.content {
+  background: rgba(255,255,255,0.05);
+  border-radius: 25px;
+  padding: 25px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+  transition: all 0.5s ease;
+}
+
+video:playing, iframe:focus {
+  box-shadow: 0 0 80px rgba(0,255,255,0.8), 0 0 150px rgba(0,150,255,0.5);
+  transform: scale(1.02);
+  border-radius: 25px;
+}
+
+/* ================== Badge Glow ================== */
+.badge {
+  background: linear-gradient(45deg, #ff1744, #ff9100, #ff1744);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  font-weight: bold;
+  box-shadow: 0 15px 50px rgba(255,23,68,0.6);
+  animation: badgeGlow 1s ease infinite alternate;
+}
+
+@keyframes badgeGlow {
+  0% { box-shadow: 0 10px 30px rgba(255,23,68,0.4); transform: scale(1); }
+  50% { box-shadow: 0 20px 60px rgba(255,87,34,0.7); transform: scale(1.1); }
+  100% { box-shadow: 0 10px 30px rgba(255,23,68,0.4); transform: scale(1); }
+}
+
+/* ================== Scrollbar Styling ================== */
+.reels-carousel::-webkit-scrollbar {
+  height: 12px;
+}
+
+.reels-carousel::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #0288d1, #00bcd4);
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.reels-carousel::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+}
+
+/* ================== Animated Dark Mode Toggle ================== */
+.dark-btn {
+  transition: all 0.4s ease;
+}
+
+.dark-btn:hover {
+  transform: scale(1.2) rotate(-2deg);
+  box-shadow: 0 15px 50px rgba(0,188,212,0.6);
+}
+
+/* ================== Final Gradient Background Enhancement ================== */
+body {
+  background: linear-gradient(120deg, #0d47a1, #1976d2, #64b5f6);
+  animation: bgShift 30s linear infinite;
+}
+
+@keyframes bgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ================== Footer Glow Animation ================== */
+footer {
+  animation: footerGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes footerGlow {
+  0% { box-shadow: 0 -10px 40px rgba(0,150,255,0.4); }
+  50% { box-shadow: 0 -20px 80px rgba(0,230,118,0.7); }
+  100% { box-shadow: 0 -10px 40px rgba(0,150,255,0.4); }
+}
+/* ================== Reels Advanced Hover Ripple ================== */
+.reels-carousel iframe:hover::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255,255,255,0.4) 10%, transparent 70%);
+  top: 0;
+  left: 0;
+  border-radius: 25px;
+  animation: ripple 0.8s ease-out;
+}
+
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* ================== Floating Tooltip on Buttons ================== */
+.rate button[data-tooltip]:hover::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(45deg,#ff1744,#ff9100);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+  opacity: 0;
+  animation: tooltipFade 0.4s forwards;
+}
+
+@keyframes tooltipFade {
+  0% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ================== Video Container Particle Glow ================== */
+.content::before {
+  content: '';
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(0,188,212,0.3), transparent 70%);
+  z-index: -1;
+  animation: pulseGlow 4s infinite ease-in-out;
+  border-radius: 25px;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+/* ================== Buttons Hover Shine Effect ================== */
+.controls button:hover::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.6), rgba(255,255,255,0));
+  transform: skewX(-20deg);
+  transition: all 0.5s ease;
+}
+
+.controls button:hover::after {
+  left: 125%;
+}
+
+/* ================== Animated Header Glow ================== */
+header {
+  position: relative;
+  z-index: 1;
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(270deg, #00bcd4, #ff1744, #ff9100, #00bcd4);
+  opacity: 0.4;
+  filter: blur(30px);
+  animation: headerGlow 8s linear infinite;
+  border-radius: 15px;
+  z-index: -1;
+}
+
+@keyframes headerGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ================== Floating Stars Background ================== */
+body::after {
+  content: '';
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background-image: radial-gradient(#ffffff33 1px, transparent 1px);
+  background-size: 15px 15px;
+  pointer-events: none;
+  z-index: 0;
+  animation: starTwinkle 15s linear infinite;
+}
+
+@keyframes starTwinkle {
+  0% { opacity: 0.5; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-5px); }
+  100% { opacity: 0.5; transform: translateY(0); }
+}
+
+/* ================== Floating Emoji Extra ================== */
+.floating-emoji-extra {
+  position: absolute;
+  font-size: 3em;
+  animation: floatEmojiExtra 1.5s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes floatEmojiExtra {
+  0% { transform: translateY(0) scale(0.5); opacity: 0.7; }
+  50% { transform: translateY(-35px) scale(1.3); opacity: 1; }
+  100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+}
+
+/* ================== Badge Extra Styles ================== */
+.badge-extra {
+  background: linear-gradient(45deg, #ff1744, #ff9100, #ff1744);
+  color: #fff;
+  font-size: 20px;
+  padding: 16px 32px;
+  border-radius: 60px;
+  font-weight: bold;
+  text-transform: uppercase;
+  box-shadow: 0 20px 60px rgba(255,23,68,0.6);
+  animation: badgeGlowExtra 1s ease infinite alternate;
+}
+
+@keyframes badgeGlowExtra {
+  0% { box-shadow: 0 10px 30px rgba(255,23,68,0.4); transform: scale(1); }
+  50% { box-shadow: 0 30px 80px rgba(255,87,34,0.7); transform: scale(1.2); }
+  100% { box-shadow: 0 10px 30px rgba(255,23,68,0.4); transform: scale(1); }
+}
+
+/* ================== Footer Extra Glow ================== */
+footer::after {
+  content: '';
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(0,255,255,0.4), transparent 70%);
+  z-index: -1;
+  animation: footerPulse 5s ease-in-out infinite;
+  border-radius: 25px;
+}
+
+@keyframes footerPulse {
+  0%,100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+/* ================== Video Hover Glow ================== */
+video:hover, iframe:hover {
+  box-shadow: 0 0 60px rgba(0, 255, 255, 0.6), 0 0 120px rgba(0, 188, 212, 0.4);
+  transform: scale(1.03);
+  transition: all 0.5s ease;
+  border: 3px solid rgba(0,255,255,0.3);
+}
+
+/* ================== Button Rainbow Animation ================== */
+.controls button {
+  position: relative;
+  overflow: hidden;
+}
+
+.controls button::before {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: conic-gradient(#ff1744, #ff9100, #00bcd4, #ff1744);
+  animation: rainbowRotate 4s linear infinite;
+  opacity: 0.6;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+@keyframes rainbowRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ================== Floating Background Waves ================== */
+body::before {
+  content: '';
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: radial-gradient(circle at 30% 30%, #00bcd4, transparent 50%),
+              radial-gradient(circle at 70% 70%, #ff1744, transparent 50%),
+              radial-gradient(circle at 50% 50%, #ff9100, transparent 50%);
+  background-blend-mode: screen;
+  animation: floatWaves 20s ease-in-out infinite;
+  z-index: -2;
+}
+
+@keyframes floatWaves {
+  0% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(50px,50px) scale(1.1); }
+  100% { transform: translate(0,0) scale(1); }
+}
+
+/* ================== Rate Buttons Explosion ================== */
+.rate button {
+  position: relative;
+  overflow: hidden;
+}
+
+.rate button:active::after {
+  content: '🔥✨🎉';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  animation: explosion 1s ease-out forwards;
+  font-size: 1.5em;
+  pointer-events: none;
+}
+
+@keyframes explosion {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+  50% { opacity: 1; transform: translate(-150px,-150px) scale(1.5) rotate(360deg); }
+  100% { opacity: 0; transform: translate(-200px,-200px) scale(0); }
+}
+
+/* ================== Scroll Snap Sections ================== */
+.content {
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  max-height: 90vh;
+}
+
+.content > * {
+  scroll-snap-align: start;
+}
+
+/* ================== Dark Mode Toggle Animations ================== */
+.dark-btn {
+  transition: all 0.6s ease-in-out;
+}
+
+.dark-btn:hover {
+  transform: scale(1.1) rotate(10deg);
+  background: linear-gradient(45deg,#ff1744,#ff9100,#00bcd4,#ff1744);
+  color: #fff;
+}
+
+/* ================== Menu Card Transformations ================== */
+.menu-card {
+  perspective: 2000px;
+}
+
+.menu-card:hover {
+  transform: rotateY(15deg) scale(1.05) translateZ(10px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+}
+
+/* ================== Footer Animation ================== */
+footer {
+  position: relative;
+  overflow: hidden;
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: conic-gradient(from 0deg, #ff1744, #ff9100, #00bcd4, #ff1744);
+  animation: footerRainbow 10s linear infinite;
+  opacity: 0.3;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+@keyframes footerRainbow {
+  0% { transform: rotate(0deg) translate(0,0); }
+  100% { transform: rotate(360deg) translate(0,0); }
+}
+
+/* ================== Floating Notification Popups ================== */
+.notification {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(45deg,#ff1744,#ff9100);
+  color: #fff;
+  font-weight: bold;
+  padding: 20px 40px;
+  border-radius: 50px;
+  box-shadow: 0 10px 30px rgba(255,23,68,0.5);
+  animation: popupBounce 0.6s ease forwards;
+}
+
+@keyframes popupBounce {
+  0% { transform: translateY(100px) scale(0.5); opacity: 0; }
+  50% { transform: translateY(-10px) scale(1.1); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* ================== Custom Scrollbar ================== */
+::-webkit-scrollbar {
+  width: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg,#ff1744,#ff9100,#00bcd4);
+  border-radius: 10px;
+}
+
+/* ================== Emoji Rain Animation ================== */
+@keyframes emojiRain {
+  0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+.emoji-rain {
+  position: absolute;
+  font-size: 2em;
+  animation: emojiRain 5s linear infinite;
+  pointer-events: none;
+}
+
+/* ================== Pro Max Particle Background ================== */
+body::before {
+  content: '';
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 30%, rgba(0,255,255,0.05), transparent 70%),
+              radial-gradient(circle at 70% 70%, rgba(255,23,68,0.05), transparent 70%);
+  z-index: -3;
+  animation: particlesMotion 30s linear infinite;
+}
+
+@keyframes particlesMotion {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(100px,50px); }
+  100% { transform: translate(0,0); }
+}
